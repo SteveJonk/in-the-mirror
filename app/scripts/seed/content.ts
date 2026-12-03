@@ -69,8 +69,8 @@ const artwork = asset(
   'Mixed-media kunstwerk: een vrouw met krullend haar in een bloemenjurk voor een roze achtergrond, omlijst door een sierlijke blauwgroene rand.',
 );
 const portrait = asset(
-  'andere-manier-van-kijken.jpg',
-  'Close-up van het gezicht van een vrouw in warm zonlicht, die je aankijkt. In beeld staat de tekst: Er is een andere manier van kijken.',
+  'foto-camilla-amba-in-the-mirror.jpg',
+  'Camilla Amba van In the Mirror, glimlachend, met een zonnebril in het haar',
 );
 const rumi = illustration(
   'rumi-quote',
