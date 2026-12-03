@@ -42,11 +42,13 @@ const formProjection = /* groq */ `{
 
 /**
  * An image with what next/image needs: the file, its size and its alt text.
- * Illustrations are SVG uploads and come through the same way.
+ * Illustrations are SVG uploads and come through the same way. The URL ends in
+ * the upload's own filename (a Sanity CDN "vanity" name), so the file is saved
+ * and indexed as e.g. illustratie-vlieger-in-the-mirror-camilla-amba.svg.
  */
 const imageProjection = /* groq */ `{
   alt,
-  "src": asset->url,
+  "src": coalesce(asset->url + "/" + asset->originalFilename, asset->url),
   "width": asset->metadata.dimensions.width,
   "height": asset->metadata.dimensions.height
 }`;

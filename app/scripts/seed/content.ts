@@ -57,25 +57,32 @@ const bullet = (...content: Span[]) => block('normal', content, 'bullet');
 
 // --- Shared media --------------------------------------------------------
 
-const UNSPLASH = (id: string, size: string) =>
-  `https://images.unsplash.com/photo-${id}?fm=jpg&fit=crop&q=80&${size}`;
+/**
+ * One of Camilla's own illustrations. Her name is in the filename (which the
+ * site also serves it under) and in the alt text, as she asked.
+ */
+const illustration = (name: string, description: string) =>
+  asset(`illustratie-${name}-in-the-mirror-camilla-amba.svg`, `Illustratie In the Mirror, Camilla Amba: ${description}`);
 
 const artwork = asset(
   'artwork.webp',
   'Mixed-media kunstwerk: een vrouw met krullend haar in een bloemenjurk voor een roze achtergrond, omlijst door een sierlijke blauwgroene rand.',
 );
 const portrait = asset(
-  'andere-manier-van-kijken.jpg',
-  'Close-up van het gezicht van een vrouw in warm zonlicht, die je aankijkt. In beeld staat de tekst: Er is een andere manier van kijken.',
+  'foto-camilla-amba-in-the-mirror.jpg',
+  'Camilla Amba van In the Mirror, glimlachend, met een zonnebril in het haar',
 );
-const moon = remote(
-  UNSPLASH('1634286415662-cdba58523598', 'w=1200'),
-  'maansikkel.jpg',
-  'Een smalle maansikkel in een nachtelijke hemel boven donkere boomtoppen',
+const rumi = illustration(
+  'rumi-quote',
+  'een hand houdt een olijfgroen, hartvormig blad vast. Op het blad staat: Er is een plek, voorbij goed en kwaad, daar wil ik je ontmoeten. Rumi.',
 );
-const rumi = asset(
-  'rumi-quote.jpg',
-  'Een geel, hartvormig blad tussen donkere boomstammen. In beeld staat de tekst: Er is een plek, voorbij goed en kwaad, daar wil ik je ontmoeten. Rumi.',
+const insight = illustration(
+  'persoonlijk-gesprek-inzicht',
+  'een goudgele gloeilamp, een beeld van een nieuw inzicht',
+);
+const reachingHands = illustration(
+  'contact',
+  'twee open, naar elkaar reikende handen met een bloem en een hartje',
 );
 
 // --- Documents -----------------------------------------------------------
@@ -285,7 +292,8 @@ export const FOOTER = {
   _type: 'footer',
   text: 'Aangesloten bij de AVN (Astrologische Vakvereniging Nederland).',
   smallPrint: 'Mijn aanbod is geen therapie of crisisopvang en geen vervanging voor reguliere zorg.',
-  copyright: '© 2026 Camilla Amba.',
+  copyright:
+    '© 2026 Camilla Amba – Alle rechten voorbehouden. Niets uit deze uitgave/illustraties mag zonder schriftelijke toestemming worden gekopieerd of gebruikt.',
 };
 
 // --- Pages ---------------------------------------------------------------
@@ -305,14 +313,16 @@ const HOME: PageInput = {
     description:
       'Open, menselijke gesprekken en workshops vanuit psychologische astrologie (Jungiaanse basis). Zonder oordeel, met alle ruimte voor jouw verhaal.',
   },
-  photoCredit: 'Foto van Alirad Zare via Unsplash.',
   content: [
     {
       _type: 'homeHero',
       title: 'Soms heb je gewoon een goed gesprek nodig. Over jóú.',
       lead: 'Loop je vast in vaste patronen? Twijfel je over de koers van je leven, heb je het gevoel dat je jezelf een beetje bent kwijtgeraakt, of ben je gewoon nieuwsgierig en vind je het tijd om ook eens aandacht aan jezelf te geven? Schuif dan aan voor een open, menselijk gesprek waarin jij centraal staat. Zonder oordeel, met alle ruimte voor jouw verhaal. Wat je reden ook is, je bent welkom!',
       cta: cta('Lees hoe ik werk', page('over-mij')),
-      image: artwork,
+      image: illustration(
+        'nieuwe-kijk-op-jezelf',
+        'een vrouw en een man zitten rug aan rug op een kruk, tussen bloeiende takjes, tegen een dieppaarse achtergrond',
+      ),
     },
     {
       _type: 'tiles',
@@ -327,7 +337,7 @@ const HOME: PageInput = {
           _type: 'tile',
           label: 'Workshop',
           ...link(page('workshop')),
-          illustration: asset('groepsfoto.svg', 'Illustratie: een kleine groep mensen die dicht bij elkaar staat'),
+          illustration: illustration('maan-en-sterren', 'een maansikkel met sterren'),
         },
         {
           _type: 'tile',
@@ -339,13 +349,13 @@ const HOME: PageInput = {
           _type: 'tile',
           label: 'Persoonlijk gesprek',
           ...link(page('persoonlijk-gesprek')),
-          illustration: asset('kennismaken.svg', 'Illustratie: twee mensen geven elkaar een hand en maken kennis'),
+          illustration: insight,
         },
         {
           _type: 'tile',
           label: 'Contact',
           ...link(page('contact')),
-          illustration: asset('bericht.svg', 'Illustratie: een envelop vliegt weg, een bericht is onderweg'),
+          illustration: reachingHands,
         },
       ],
     },
@@ -381,7 +391,6 @@ const HOME: PageInput = {
       cta: cta('Bekijk de workshop', page('workshop')),
       ctaStyle: 'outline',
       media: 'mirror',
-      image: moon,
     },
     {
       _type: 'mediaText',
@@ -412,13 +421,13 @@ const HOME: PageInput = {
       factsNote: 'Vrijgesteld van btw via de KOR. Online via Zoom of op een rustige fysieke locatie.',
       cta: cta('Plan een gesprek', page('persoonlijk-gesprek')),
       media: 'illustrationCard',
-      image: asset('samen-in-gesprek.svg', 'Illustratie: twee mensen zitten ontspannen met elkaar in gesprek'),
+      image: insight,
     },
     { _type: 'featureImage', image: rumi },
     {
       _type: 'contactForm',
       anchor: 'contact',
-      illustration: asset('bericht-verstuurd.svg', 'Illustratie: een envelop met een vinkje, een bericht is verstuurd'),
+      illustration: reachingHands,
       title: 'Neem contact op',
       lead: 'Een vraag, of eerst even kennismaken? Laat een bericht achter en ik neem contact met je op.',
       form: ref(CONTACT_FORM_ID),
@@ -435,7 +444,6 @@ const ABOUT: PageInput = {
     description:
       'Geen vastgelopen protocollen, maar wat jij nú nodig hebt: gesprekken vanuit onderwijs, groepsdynamica, energetische coaching en psychologische astrologie.',
   },
-  photoCredit: 'Foto van Franziska via Unsplash.',
   content: [
     {
       _type: 'pageHero',
@@ -451,15 +459,10 @@ const ABOUT: PageInput = {
         p('In onze snelle, prestatiegerichte wereld leren we al vroeg om ons aan te passen. We stoppen bepaalde kanten van onszelf die we als ‘te veel’, ‘te intens’ of ‘onhandig’ ervaren weg in een niet-geleefd deel van onze psyche. Maar die onderdrukte delen verdwijnen niet. Ze uiten zich vaak in frustratie, twijfel en het knagende gevoel dat je niet jouw volledige leven leidt.'),
         p('Waar ik nu sta, is het resultaat van een intensief innerlijk proces. Ik heb zelf diep in de spiegel gekeken door middel van therapie, schaduwwerk en familieopstellingen.'),
       ],
-      media: 'image',
-      image: remote(
-        UNSPLASH('1759511027330-3ba37a231934', 'w=1200&h=1600'),
-        'bos-zonlicht.jpg',
-        'Zonlicht valt door het bladerdak van een bos',
-      ),
+      media: 'illustration',
+      image: illustration('vlieger', 'een vlieger aan een lang, slingerend touw, een beeld van de zoektocht naar het waarom'),
       mediaSmall: true,
       indent: true,
-      alignTop: true,
     },
     { _type: 'quote', text: 'Ik praat dus niet alleen vanuit theorie, maar ook vanuit het geleefde leven.' },
     {
@@ -469,12 +472,19 @@ const ABOUT: PageInput = {
         p('Al deze methodieken vormen nu de brede basis van waaruit ik werk. In mijn gesprekken stem ik volledig af op jou en combineer ik deze verschillende invalshoeken – waaronder astrologie – om jou te begeleiden op een manier die écht bij jou past. Omdat ik het pad zelf heb bewandeld én de juiste tools in handen heb, loop ik nu met alle liefde en zonder oordeel een stukje met jou mee.'),
       ],
       media: 'illustration',
-      image: asset('mediteren.svg', 'Illustratie: een vrouw mediteert in kleermakerszit, een beeld van innerlijke rust en zelfreflectie'),
+      image: illustration(
+        'gereedschapskist',
+        'een hand reikt naar een glinsterende edelsteen, een beeld van gereedschap en kwaliteit',
+      ),
+      mediaSmall: true,
       mediaLeft: true,
     },
     {
       _type: 'mediaText',
-      media: 'none',
+      media: 'illustration',
+      image: illustration('maan-en-sterren', 'een maansikkel met sterren, een speelse kijk op jouw blauwdruk'),
+      mediaSmall: true,
+      alignTop: true,
       body: [
         h3('Geloof je niet in astrologie? Wacht nog even voor je de pagina sluit!'),
         p('Ik snap heel goed dat niet iedereen gelooft in astrologie als een krachtig, inzichtgevend instrument dat werkt als een spiegel voor zelfreflectie en het verkennen van de eigen identiteit. Toch kun je de horoscoop zien als een symbolische kaart die ons helpt om patronen in ons leven bespreekbaar en inzichtelijk te maken. Een creatieve lens waarmee we met een frisse blik naar onze persoonlijke ontwikkeling kunnen kijken.'),
@@ -515,7 +525,18 @@ const ABOUT: PageInput = {
           title: 'Groepsbegeleiding',
           body: 'Gecertificeerd facilitator in Attitudinal Healing.',
         },
-        { _type: 'column', icon: asset('icoon-coaching.svg'), title: 'Coaching', body: 'Gediplomeerd Energetisch Coach.' },
+        {
+          _type: 'column',
+          icon: asset('icoon-coaching.svg'),
+          title: 'Coaching',
+          body: '2-jarige beroepsopleiding Energetisch coach.',
+        },
+        {
+          _type: 'column',
+          icon: asset('icoon-communicatie.svg'),
+          title: 'Communicatie',
+          body: 'Gediplomeerd junior communicatieadviseur.',
+        },
         {
           _type: 'column',
           icon: asset('icoon-astrologie.svg'),
@@ -537,7 +558,6 @@ const WORKSHOP: PageInput = {
     description:
       'Workshop In the Mirror: een dag in een kleine, besloten groep met psychologische astrologie als spiegel. Laat je interesse achter.',
   },
-  photoCredit: 'Foto van Alirad Zare via Unsplash.',
   content: [
     {
       _type: 'pageHero',
@@ -552,8 +572,11 @@ const WORKSHOP: PageInput = {
       ],
       primaryCta: cta('Meld je interesse aan', '#inschrijven'),
       secondaryLink: cta('Bekijk het dagprogramma', '#dagprogramma'),
-      media: 'mirror',
-      image: moon,
+      media: 'illustration',
+      image: illustration(
+        'spiegel-workshop',
+        'een man en een vrouw kijken elkaar aan, met tussen hen een ovale spiegel met een maansikkel en sterren',
+      ),
     },
     {
       _type: 'mediaText',
@@ -599,7 +622,10 @@ const WORKSHOP: PageInput = {
             h4('Ervaringsgericht en helend'),
             p('Geen droge theorie, maar een organisch samenspel van gesprek, energetische reflectie (met unieke reflectiekaarten) en innerlijke rust.'),
           ],
-          illustration: asset('keuze.svg', 'Illustratie: een figuur dat een keuze overweegt tussen twee opties'),
+          illustration: illustration(
+            'wat-kun-je-verwachten',
+            'een lotusbloem voor een opkomende zon, een beeld van groei en transformatie',
+          ),
         },
       ],
       cta: cta('Meld je interesse aan', '#inschrijven'),
@@ -700,7 +726,6 @@ const CONVERSATION: PageInput = {
     description:
       'Een persoonlijk gesprek van één op één, online of op een rustige locatie, met psychologische astrologie als nuchtere spiegel.',
   },
-  photoCredit: 'Foto van fan yang via Unsplash.',
   content: [
     {
       _type: 'pageHero',
@@ -709,11 +734,7 @@ const CONVERSATION: PageInput = {
       primaryCta: cta('Plan een gesprek', '#agenda'),
       secondaryLink: cta('Bekijk de tarieven', '#tarieven'),
       media: 'image',
-      image: remote(
-        UNSPLASH('1754379376065-0a8106dc60a1', 'w=1200&h=1500'),
-        'twee-stoelen.jpg',
-        'Twee stoelen bij een raam met uitzicht op groen',
-      ),
+      image: insight,
     },
     {
       _type: 'mediaText',
@@ -810,7 +831,7 @@ const CONTACT: PageInput = {
   content: [
     {
       _type: 'contactForm',
-      illustration: asset('contact.svg', 'Illustratie: een locatiepin, envelop en telefoon, symbolen om contact op te nemen'),
+      illustration: reachingHands,
       title: 'Neem contact op',
       lead: 'Een vraag, of eerst even kennismaken? Laat een bericht achter en ik neem contact met je op.',
       links: [

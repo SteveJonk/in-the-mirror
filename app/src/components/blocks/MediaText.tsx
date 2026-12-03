@@ -29,13 +29,13 @@ function Media({ block, delay }: { block: BlockOf<'mediaText'>; delay?: number }
   switch (block.media) {
     case 'image':
       return (
-        <Reveal as='figure' variant='curtain' delay={delay}>
+        <Reveal as='figure' variant='curtain' delay={delay} className='protect'>
           <SanityImage image={block.image} sizes='(min-width: 768px) 40vw, 100vw' className='h-auto w-full' />
         </Reveal>
       );
     case 'illustration':
       return (
-        <Reveal as='figure' delay={delay}>
+        <Reveal as='figure' delay={delay} className='protect'>
           <SanityImage
             image={block.image}
             className={cn('mx-auto h-auto w-full', block.mediaSmall ? 'max-w-[18rem]' : 'max-w-[26rem]')}
@@ -45,7 +45,7 @@ function Media({ block, delay }: { block: BlockOf<'mediaText'>; delay?: number }
     case 'illustrationCard':
       return (
         <Reveal as='figure' variant='curtain' delay={delay}>
-          <div className='flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-accent p-10'>
+          <div className='protect flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-2xl bg-accent p-10'>
             <SanityImage image={block.image} className='mx-auto h-auto w-full max-w-[20rem]' />
           </div>
         </Reveal>

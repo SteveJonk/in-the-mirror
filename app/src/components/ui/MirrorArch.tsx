@@ -12,7 +12,7 @@ export function MirrorArch({ image, priority = false }: { image: CmsImage; prior
         aria-hidden='true'
       />
       <div
-        className='relative aspect-[3/4.3] overflow-hidden rounded-t-full bg-inverse'
+        className='protect aspect-[3/4.3] overflow-hidden rounded-t-full bg-inverse'
         role={image?.alt ? 'img' : undefined}
         aria-label={image?.alt ?? undefined}
       >

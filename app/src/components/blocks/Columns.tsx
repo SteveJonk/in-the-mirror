@@ -24,7 +24,13 @@ export function Columns({ block, section }: BlockProps<'columns'>) {
         </div>
 
         {withIcons ? (
-          <ul className='mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4'>
+          // Four fit one row; more wrap in threes rather than leave one on its own.
+          <ul
+            className={cn(
+              'mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2',
+              items.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4',
+            )}
+          >
             {items.map((item) => (
               <Reveal as='li' key={item._key} className='flex flex-col gap-5'>
                 <SanityImage image={item.icon} alt='' className='size-11 shrink-0' />

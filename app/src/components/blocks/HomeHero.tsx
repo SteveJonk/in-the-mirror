@@ -25,13 +25,14 @@ export function HomeHero({ block, section }: BlockProps<'homeHero'>) {
           </div>
         </div>
 
-        <figure className='relative aspect-[4/5] md:aspect-[3/4] lg:aspect-auto'>
+        {/* The illustration is shown whole, sitting on the bottom of a panel in its own backdrop colour. */}
+        <figure className='protect aspect-[1000/590] bg-plum lg:aspect-auto'>
           <SanityImage
             image={block.image}
             fill
             priority
             sizes='(min-width: 1024px) 50vw, 100vw'
-            className='animate-unveil object-cover object-[50%_30%] opacity-60 motion-reduce:animate-none'
+            className='animate-unveil object-contain object-bottom motion-reduce:animate-none'
           />
         </figure>
       </div>

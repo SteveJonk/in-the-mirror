@@ -108,6 +108,12 @@ export default async function RootLayout({
         <TrackingScriptsBody />
         {/* The organisation and the site belong on every page. */}
         <JsonLd data={siteJsonLd(site)} />
+        {/* No right-click menu ("save image") on illustrations or their protective layer. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('img,.protect'))e.preventDefault()})`,
+          }}
+        />
         <InterfaceTextsProvider value={ui}>
           <a
             href='#inhoud'
