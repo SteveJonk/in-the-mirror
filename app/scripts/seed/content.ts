@@ -61,14 +61,19 @@ const bullet = (...content: Span[]) => block('normal', content, 'bullet');
  * One of Camilla's own illustrations. Her name is in the filename (which the
  * site also serves it under) and in the alt text, as she asked.
  */
-const illustration = (name: string, description: string) =>
-  asset(`illustratie-${name}-in-the-mirror-camilla-amba.svg`, `Illustratie In the Mirror, Camilla Amba: ${description}`);
+const illustration = (name: string, description: string, extension = 'svg') =>
+  asset(
+    `illustratie-${name}-in-the-mirror-camilla-amba.${extension}`,
+    `Illustratie In the Mirror, Camilla Amba: ${description}`,
+  );
 
-const artwork = asset(
-  'artwork.webp',
-  'Mixed-media kunstwerk: een vrouw met krullend haar in een bloemenjurk voor een roze achtergrond, omlijst door een sierlijke blauwgroene rand.',
+const lilith = illustration(
+  'lilith-portret',
+  'portret van Camilla Amba in profiel, met krullend haar, rode lippen, grote oorringen en een jurk met tijgerprint',
+  'png',
 );
-const portrait = asset(
+const podcast = illustration('podcast', 'een microfoon tussen opbloeiende planten, een beeld van luisteren');
+const photo = asset(
   'foto-camilla-amba-in-the-mirror.jpg',
   'Camilla Amba van In the Mirror, glimlachend, met een zonnebril in het haar',
 );
@@ -331,7 +336,7 @@ const HOME: PageInput = {
           _type: 'tile',
           label: 'Over mij',
           ...link(page('over-mij')),
-          illustration: asset('sterrenhemel.svg', 'Illustratie: iemand kijkt door een raam naar de sterrenhemel'),
+          illustration: lilith,
         },
         {
           _type: 'tile',
@@ -343,7 +348,7 @@ const HOME: PageInput = {
           _type: 'tile',
           label: 'Podcast',
           ...link(page('podcast')),
-          illustration: asset('podcast-opname.svg', 'Illustratie: iemand met een koptelefoon neemt een podcast op achter een microfoon'),
+          illustration: podcast,
         },
         {
           _type: 'tile',
@@ -370,8 +375,46 @@ const HOME: PageInput = {
       ],
       textLink: cta('Lees meer over mijn werkwijze', page('over-mij')),
       media: 'image',
-      image: portrait,
+      image: photo,
       mediaLeft: true,
+    },
+    {
+      _type: 'tiles',
+      anchor: 'thema',
+      title: 'Waar we het over kunnen hebben',
+      intro: 'Een greep uit de thema’s waarmee mensen bij mij aanschuiven. Staat jouw vraag er niet tussen? Ook dan ben je welkom.',
+      items: [
+        {
+          _type: 'tile',
+          label: 'Werk & carrière',
+          ...link(page('persoonlijk-gesprek')),
+          illustration: illustration('werk-en-carriere', 'een lege stoel bij een bureau met een laptop en een plantje'),
+        },
+        {
+          _type: 'tile',
+          label: 'Liefdesverdriet & rouw',
+          ...link(page('persoonlijk-gesprek')),
+          illustration: illustration('liefdesverdriet-en-rouw', 'iemand slaat de armen om zichzelf heen, een zelfomhelzing'),
+        },
+        {
+          _type: 'tile',
+          label: 'Communicatie & relaties',
+          ...link(page('persoonlijk-gesprek')),
+          illustration: illustration('in-gesprek', 'twee mensen zitten tegenover elkaar in gesprek'),
+        },
+        {
+          _type: 'tile',
+          label: 'Intergenerationeel trauma',
+          ...link(page('persoonlijk-gesprek')),
+          illustration: illustration('intergenerationeel-trauma', 'vier generaties in profiel naast elkaar, met een vogel die wegvliegt', 'png'),
+        },
+        {
+          _type: 'tile',
+          label: 'Gezin & opvoeding',
+          ...link(page('persoonlijk-gesprek')),
+          illustration: illustration('gezin', 'een gezin met twee kinderen in een warme omhelzing'),
+        },
+      ],
     },
     {
       _type: 'mediaText',
@@ -401,7 +444,7 @@ const HOME: PageInput = {
       episode: ref(EPISODE_ID),
       textLink: cta('Naar de podcastpagina', page('podcast')),
       media: 'illustration',
-      image: asset('luisteren.svg', 'Illustratie: iemand luistert met een koptelefoon naar een gesprek'),
+      image: podcast,
       mediaLeft: true,
     },
     {
@@ -450,7 +493,7 @@ const ABOUT: PageInput = {
       title: 'Geen vastgelopen protocollen, maar wat jij nú nodig hebt',
       intro: 'Ieder mens is anders, en elk levensvraagstuk vraagt om een eigen benadering. Daarom geloof ik niet in praten volgens een vast stappenplan.',
       media: 'image',
-      image: portrait,
+      image: photo,
       alignBottom: true,
     },
     {
@@ -503,8 +546,8 @@ const ABOUT: PageInput = {
       ],
       cta: cta('Plan een gesprek', page('persoonlijk-gesprek')),
       textLink: cta('Bekijk de workshop', page('workshop')),
-      media: 'image',
-      image: artwork,
+      media: 'illustration',
+      image: lilith,
       indent: true,
     },
     {
@@ -595,7 +638,7 @@ const WORKSHOP: PageInput = {
       ],
       cta: cta('Meld je interesse aan', '#inschrijven'),
       media: 'illustration',
-      image: asset('drie-silhouetten.svg', 'Illustratie: drie silhouetten naast elkaar, een beeld van een kleine, verbonden groep'),
+      image: illustration('zwaan', 'een sierlijke zwaan op het water, een beeld van groei, rust en innerlijke schoonheid'),
     },
     {
       _type: 'textColumns',
@@ -743,7 +786,7 @@ const CONVERSATION: PageInput = {
         p('We gaan niet op zoek naar kant-en-klare antwoorden en ik breng geen magische oplossingen. We kijken samen naar jouw kwaliteiten en patronen en zien simpelweg hoe ver we komen. Zodat jij het overzicht terugkrijgt en met een frisse blik verder kunt.'),
       ],
       media: 'illustration',
-      image: asset('meditatie-tablet.svg', 'Illustratie: een persoon in meditatiehouding naast een tablet met een glimlachend gezicht'),
+      image: illustration('in-gesprek', 'twee mensen zitten tegenover elkaar in gesprek'),
       mediaLeft: true,
       mediaSmall: true,
       indent: true,
@@ -805,7 +848,8 @@ const PODCAST: PageInput = {
       _type: 'pageHero',
       title: 'Luister naar een nieuwe kijk',
       intro: 'Een plek om te luisteren. Zet je koptelefoon op, neem de tijd en laat een nieuwe kijk op jezelf in je eigen tempo binnenkomen.',
-      media: 'wave',
+      media: 'image',
+      image: podcast,
     },
     {
       _type: 'episodes',

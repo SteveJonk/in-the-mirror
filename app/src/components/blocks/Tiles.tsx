@@ -1,5 +1,5 @@
 import { Carousel } from '@/components/ui/Carousel';
-import { RevealGroup } from '@/components/ui/Reveal';
+import { Reveal, RevealGroup } from '@/components/ui/Reveal';
 import { RevealLink } from '@/components/ui/RevealLink';
 import { SanityImage } from '@/components/ui/SanityImage';
 import { Section } from '@/components/ui/Section';
@@ -14,8 +14,21 @@ import type { BlockProps } from './types';
  */
 export function Tiles({ block, section }: BlockProps<'tiles'>) {
   return (
-    <Section section={section} padding='pt-10 pb-24 md:pt-16 md:pb-32'>
+    // Untitled tiles sit right under the hero; titled ones are a section like any other.
+    <Section section={section} padding={block.title ? undefined : 'pt-10 pb-24 md:pt-16 md:pb-32'}>
       <RevealGroup className={wrapClass}>
+        {block.title && (
+          <div className='mb-12 grid gap-6 md:mb-16 md:grid-cols-12 md:gap-x-10'>
+            <Reveal as='h2' className='font-display text-h2 text-balance md:col-span-6'>
+              {block.title}
+            </Reveal>
+            {block.intro && (
+              <Reveal as='p' className='max-w-[34rem] md:col-span-5 md:col-start-8 md:pt-3'>
+                {block.intro}
+              </Reveal>
+            )}
+          </div>
+        )}
         <Carousel className='gap-3 md:grid md:grid-cols-3 md:gap-5 lg:grid-cols-5 lg:gap-7'>
           {block.items?.map((tile, i) => (
             <RevealLink

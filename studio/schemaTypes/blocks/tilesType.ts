@@ -11,6 +11,8 @@ export const tilesType = defineType({
   icon: ThLargeIcon,
   fieldsets: [sectionFieldset],
   fields: [
+    defineField({name: 'title', type: 'string', description: 'Optional heading above the tiles.'}),
+    defineField({name: 'intro', type: 'text', rows: 2}),
     defineField({
       name: 'items',
       type: 'array',
@@ -31,7 +33,7 @@ export const tilesType = defineType({
     ...sectionFields,
   ],
   preview: {
-    select: {items: 'items'},
-    prepare: ({items}) => ({title: `${items?.length ?? 0} tiles`, subtitle: 'Tiles'}),
+    select: {title: 'title', items: 'items'},
+    prepare: ({title, items}) => ({title: title ?? `${items?.length ?? 0} tiles`, subtitle: 'Tiles'}),
   },
 })

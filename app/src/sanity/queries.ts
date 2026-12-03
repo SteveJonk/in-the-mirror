@@ -115,6 +115,8 @@ export const PAGE_QUERY = defineQuery(`
         alignTop
       },
       _type == "tiles" => {
+        title,
+        intro,
         items[]{
           _key,
           label,
