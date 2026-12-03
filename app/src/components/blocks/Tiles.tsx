@@ -24,7 +24,7 @@ export function Tiles({ block, section }: BlockProps<'tiles'>) {
               delay={i}
               className='group flex aspect-[4/5] shrink-0 basis-[40%] snap-start flex-col overflow-hidden rounded-2xl bg-surface-alt p-4 transition-colors duration-200 hover:bg-accent md:p-6'
             >
-              <div className='flex min-h-0 flex-1 items-center justify-center'>
+              <div className='protect flex min-h-0 flex-1 items-center justify-center'>
                 <SanityImage image={tile.illustration} className='mx-auto h-auto max-h-full w-full max-w-[10rem] object-contain' />
               </div>
               <p className='mt-3 text-center font-display text-[1.05rem] leading-tight text-balance underline-offset-[6px] group-hover:underline md:mt-4 md:text-[1.2rem]'>

@@ -12,5 +12,5 @@ import { isSanityImage, sanityLoader } from '@/sanity/image-loader';
  * either: it makes Next disable `/_next/image`, which breaks local images.
  */
 export default function Image(props: ImageProps) {
-  return <NextImage {...props} loader={isSanityImage(props.src) ? sanityLoader : props.loader} />;
+  return <NextImage draggable={false} {...props} loader={isSanityImage(props.src) ? sanityLoader : props.loader} />;
 }

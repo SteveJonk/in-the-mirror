@@ -55,6 +55,9 @@
      (taken from the artwork's border). */
   --color-danger: #8a2e4d;
 
+  /* The home hero illustration's own backdrop, so its panel continues it. */
+  --color-plum: #512141;
+
   /* --- Typography --------------------------------------------------------
      `--font-display` is used by h1/h2/h3 (see the base layer below).
      `--font-sans` is everything else. Both fall back to system fonts if the
@@ -117,7 +120,7 @@
       opacity: 0;
     }
     to {
-      opacity: 0.6;
+      opacity: 1;
     }
   }
 
@@ -167,6 +170,25 @@
 
   ::selection {
     @apply bg-accent text-fg;
+  }
+
+  /* Illustrations can't be dragged out or long-pressed to save. */
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+/* A transparent layer over an illustration, so a right-click or drag lands on
+   it instead of the image. A deterrent, not protection: screenshots still work. */
+@utility protect {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
   }
 }
 

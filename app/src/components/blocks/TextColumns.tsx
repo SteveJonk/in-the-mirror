@@ -23,7 +23,7 @@ export function TextColumns({ block, section }: BlockProps<'textColumns'>) {
               )}
               <RichText value={column.body} className={cn(column.title && 'mt-9', 'max-w-[34rem]')} />
               {column.illustration?.src && (
-                <Reveal as='figure' className='mt-14'>
+                <Reveal as='figure' className='protect mt-14'>
                   <SanityImage image={column.illustration} className='mx-auto h-auto w-full max-w-[20rem]' />
                 </Reveal>
               )}

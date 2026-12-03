@@ -66,7 +66,7 @@ export function PageHero({ block, section }: BlockProps<'pageHero'>) {
         <div className={wrapClass}>
           <div className={`max-w-[52rem] ${OPENER}`}>{text}</div>
           {below && (
-            <Reveal as='figure' variant='fade' className='mt-16 md:mt-24'>
+            <Reveal as='figure' variant='fade' className='protect mt-16 md:mt-24'>
               {media === 'wave' ? (
                 <SoundWave />
               ) : (
@@ -89,7 +89,7 @@ export function PageHero({ block, section }: BlockProps<'pageHero'>) {
         )}
       >
         <div className={`${OPENER} md:col-span-7`}>{text}</div>
-        <div className={`${OPENER} [animation-delay:.75s] md:col-span-4 md:col-start-9`}>
+        <div className={`protect ${OPENER} [animation-delay:.75s] md:col-span-4 md:col-start-9`}>
           {media === 'mirror' ? (
             <MirrorArch image={block.image} priority />
           ) : (

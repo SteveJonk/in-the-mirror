@@ -3868,6 +3868,20 @@
               },
               "optional": true
             },
+            "previous": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "next": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
             "audioPlayer": {
               "type": "objectAttribute",
               "value": {
